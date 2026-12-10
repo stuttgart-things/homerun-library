@@ -6,7 +6,7 @@ require (
 	github.com/RediSearch/redisearch-go/v2 v2.1.1
 	github.com/gomodule/redigo v1.9.3
 	github.com/google/uuid v1.6.0
-	github.com/jedib0t/go-pretty/v6 v6.9.3
+	github.com/jedib0t/go-pretty/v6 v6.9.6
 	github.com/nitishm/go-rejson/v4 v4.2.0
 	github.com/redis/go-redis/v9 v9.24.0
 	github.com/stretchr/testify v1.12.1
