@@ -383,7 +383,7 @@ func invoke(ctx context.Context, parentJSON []byte, parentName string, fnName st
 							WithDescription("Govulncheck reports vulnerabilities from the Go vulnerability database that\nare actually reachable from this module's code. Unlike a dependabot alert it\nonly flags a CVE when a vulnerable symbol is genuinely called, so a finding\nhere is always worth acting on.\n\nThis repository is a library: every finding propagates into all seven\nhomerun2 services that import it. main is clean as of v3.1.7, so this runs as\na hard gate by default (failOnVuln=true) - the point is to keep it clean, not\nto report on it. Pass --fail-on-vuln=false to get the report without the gate.").
 							WithSourceMap(dag.SourceMap("govulncheck.go", 18, 1)).
 							WithArg("src", dag.TypeDef().WithObject("Directory"), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("govulncheck.go", 20, 2)}).
-							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("govulncheck.go", 23, 2), DefaultValue: dagger.JSON("\"1.26.11\"")}).
+							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("govulncheck.go", 23, 2), DefaultValue: dagger.JSON("\"1.26.12\"")}).
 							WithArg("govulncheckVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("govulncheck.go", 26, 2), DefaultValue: dagger.JSON("\"latest\"")}).
 							WithArg("failOnVuln", dag.TypeDef().WithKind(dagger.TypeDefKindBooleanKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("govulncheck.go", 29, 2), DefaultValue: dagger.JSON("true")})).
 					WithFunction(
@@ -391,14 +391,14 @@ func invoke(ctx context.Context, parentJSON []byte, parentName string, fnName st
 							dag.TypeDef().WithKind(dagger.TypeDefKindBooleanKind)).
 							WithSourceMap(dag.SourceMap("main.go", 50, 1)).
 							WithArg("source", dag.TypeDef().WithObject("Directory"), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 52, 2)}).
-							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 55, 2), DefaultValue: dagger.JSON("\"1.26.11\"")})).
+							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 55, 2), DefaultValue: dagger.JSON("\"1.26.12\"")})).
 					WithFunction(
 						dag.Function("RunAllTestsWithReport",
 							dag.TypeDef().WithObject("File")).
 							WithDescription("RunAllTestsWithReport runs all tests and exports the test report as a file.\n\nThe report is always produced, so the CI artifact survives a failing run.\nUnless failOnError is disabled, the call itself also returns an error when a\ntest failed — without that, a red suite still exits 0 and the pipeline goes\ngreen (see issue #95).").
 							WithSourceMap(dag.SourceMap("main.go", 111, 1)).
 							WithArg("source", dag.TypeDef().WithObject("Directory"), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 113, 2)}).
-							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 116, 2), DefaultValue: dagger.JSON("\"1.26.11\"")}).
+							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 116, 2), DefaultValue: dagger.JSON("\"1.26.12\"")}).
 							WithArg("failOnError", dag.TypeDef().WithKind(dagger.TypeDefKindBooleanKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 119, 2), DefaultValue: dagger.JSON("true")})).
 					WithFunction(
 						dag.Function("RunStaticStage",
@@ -406,7 +406,7 @@ func invoke(ctx context.Context, parentJSON []byte, parentName string, fnName st
 							WithSourceMap(dag.SourceMap("static.go", 8, 1)).
 							WithArg("src", dag.TypeDef().WithObject("Directory"), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("static.go", 10, 2)}).
 							WithArg("lintTimeout", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("static.go", 13, 2), DefaultValue: dagger.JSON("\"500s\"")}).
-							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("static.go", 16, 2), DefaultValue: dagger.JSON("\"1.26.11\"")}).
+							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("static.go", 16, 2), DefaultValue: dagger.JSON("\"1.26.12\"")}).
 							WithArg("os", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("static.go", 19, 2), DefaultValue: dagger.JSON("\"linux\"")}).
 							WithArg("arch", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("static.go", 22, 2), DefaultValue: dagger.JSON("\"amd64\"")}).
 							WithArg("goMainFile", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("static.go", 25, 2), DefaultValue: dagger.JSON("\"main.go\"")}).
@@ -421,7 +421,7 @@ func invoke(ctx context.Context, parentJSON []byte, parentName string, fnName st
 							dag.TypeDef().WithKind(dagger.TypeDefKindStringKind)).
 							WithSourceMap(dag.SourceMap("main.go", 186, 1)).
 							WithArg("source", dag.TypeDef().WithObject("Directory"), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 188, 2)}).
-							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 191, 2), DefaultValue: dagger.JSON("\"1.26.11\"")}).
+							WithArg("goVersion", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind).WithOptional(true), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 191, 2), DefaultValue: dagger.JSON("\"1.26.12\"")}).
 							WithArg("testPath", dag.TypeDef().WithKind(dagger.TypeDefKindStringKind), dagger.FunctionWithArgOpts{SourceMap: dag.SourceMap("main.go", 192, 2)}))), nil
 	default:
 		return nil, fmt.Errorf("unknown object %s", parentName)

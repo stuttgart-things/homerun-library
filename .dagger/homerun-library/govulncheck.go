@@ -19,7 +19,7 @@ func (m *HomerunLibrary) Govulncheck(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
-	// +default="1.26.11"
+	// +default="1.26.12"
 	goVersion string,
 	// +optional
 	// +default="latest"

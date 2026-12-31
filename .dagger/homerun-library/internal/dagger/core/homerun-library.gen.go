@@ -39,7 +39,7 @@ func (r *HomerunLibrary) withLoadedID(q *querybuilder.Selection, id ID) *Homerun
 // HomerunLibraryGovulncheckOpts contains options for HomerunLibrary.Govulncheck
 type HomerunLibraryGovulncheckOpts struct {
 
-	// Default: "1.26.11"
+	// Default: "1.26.12"
 	GoVersion string
 
 	// Default: "latest"
@@ -141,7 +141,7 @@ func (r *HomerunLibrary) UnmarshalJSON(bs []byte) error {
 // HomerunLibraryRunAllTestsOpts contains options for HomerunLibrary.RunAllTests
 type HomerunLibraryRunAllTestsOpts struct {
 
-	// Default: "1.26.11"
+	// Default: "1.26.12"
 	GoVersion string
 }
 
@@ -168,7 +168,7 @@ func (r *HomerunLibrary) RunAllTests(ctx context.Context, source *Directory, opt
 // HomerunLibraryRunAllTestsWithReportOpts contains options for HomerunLibrary.RunAllTestsWithReport
 type HomerunLibraryRunAllTestsWithReportOpts struct {
 
-	// Default: "1.26.11"
+	// Default: "1.26.12"
 	GoVersion string
 
 	// Default: true
@@ -208,7 +208,7 @@ type HomerunLibraryRunStaticStageOpts struct {
 	// Default: "500s"
 	LintTimeout string
 
-	// Default: "1.26.11"
+	// Default: "1.26.12"
 	GoVersion string
 
 	// Default: "linux"
@@ -298,7 +298,7 @@ func (r *HomerunLibrary) RunStaticStage(src *Directory, opts ...HomerunLibraryRu
 // HomerunLibraryRunTestWithRedisOpts contains options for HomerunLibrary.RunTestWithRedis
 type HomerunLibraryRunTestWithRedisOpts struct {
 
-	// Default: "1.26.11"
+	// Default: "1.26.12"
 	GoVersion string
 }
 

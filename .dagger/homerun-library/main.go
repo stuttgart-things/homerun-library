@@ -51,7 +51,7 @@ func (m *HomerunLibrary) RunAllTests(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
-	// +default="1.26.11"
+	// +default="1.26.12"
 	goVersion string,
 ) bool {
 	report := TestReport{
@@ -112,7 +112,7 @@ func (m *HomerunLibrary) RunAllTestsWithReport(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
-	// +default="1.26.11"
+	// +default="1.26.12"
 	goVersion string,
 	// +optional
 	// +default=true
@@ -187,7 +187,7 @@ func (m *HomerunLibrary) RunTestWithRedis(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
-	// +default="1.26.11"
+	// +default="1.26.12"
 	goVersion string,
 	testPath string,
 ) (string, error) {
