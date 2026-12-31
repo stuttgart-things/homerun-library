@@ -22,14 +22,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Install Dagger
+        shell: bash
+        env:
+          DAGGER_VERSION: "1.0.0"
+        run: |
+          curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR="$RUNNER_TEMP/bin" DAGGER_VERSION="$DAGGER_VERSION" sh
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
       - name: Run Dagger static checks
-        uses: dagger/dagger-for-github@v8.4.1
-        with:
-          version: "0.21.12"
-          verb: call
-          module: .dagger
-          args: >-
-            run-static-stage --src . --lint-can-fail=true --go-version=1.26.11 --test=true
+        shell: bash
+        run: |
+          dagger --progress plain call -m ./.dagger/homerun-library \
+            run-static-stage --src . --lint-can-fail=true --go-version=1.26.11 --test=true \
             export --path=./static-analysis-report.json
 
       # Hard gate: main is clean as of v3.1.7 and every finding here would
@@ -37,13 +42,10 @@ jobs:
       # The Dagger function still writes the full report before failing.
       - name: Run govulncheck
         if: always()
-        uses: dagger/dagger-for-github@v8.4.1
-        with:
-          version: "0.21.12"
-          verb: call
-          module: .dagger
-          args: >-
-            govulncheck --src . --go-version=1.26.11
+        shell: bash
+        run: |
+          dagger --progress plain call -m ./.dagger/homerun-library \
+            govulncheck --src . --go-version=1.26.11 \
             export --path=./govulncheck-report.txt
 
       - name: Upload govulncheck report

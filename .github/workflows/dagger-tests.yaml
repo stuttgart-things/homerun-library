@@ -22,14 +22,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
+      - name: Install Dagger
+        shell: bash
+        env:
+          DAGGER_VERSION: "1.0.0"
+        run: |
+          curl -fsSL https://dl.dagger.io/dagger/install.sh | BIN_DIR="$RUNNER_TEMP/bin" DAGGER_VERSION="$DAGGER_VERSION" sh
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
       - name: Run Dagger tests and generate report
-        uses: dagger/dagger-for-github@v8.4.1
-        with:
-          version: "0.21.12"
-          verb: call
-          module: .dagger
-          args: >-
-            run-all-tests-with-report --source . --fail-on-error=false
+        shell: bash
+        run: |
+          dagger --progress plain call -m ./.dagger/homerun-library \
+            run-all-tests-with-report --source . --fail-on-error=false \
             export --path=./test-report.json
 
       - name: Display test report

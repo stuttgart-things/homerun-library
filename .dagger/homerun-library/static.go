@@ -2,10 +2,10 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun-library/internal/dagger"
 )
 
-func (m *Dagger) RunStaticStage(
+func (m *HomerunLibrary) RunStaticStage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional

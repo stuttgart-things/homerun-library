@@ -3,14 +3,14 @@ package main
 import (
 	"context"
 	"crypto/rand"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun-library/internal/dagger"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"time"
 )
 
-type Dagger struct{}
+type HomerunLibrary struct{}
 
 // TestResult represents the result of a single test
 type TestResult struct {
@@ -47,7 +47,7 @@ var redisTests = []testCase{
 	{Name: "go test -tags=integration ./...", Cmd: []string{"go", "test", "-tags=integration", "-v", "./..."}},
 }
 
-func (m *Dagger) RunAllTests(
+func (m *HomerunLibrary) RunAllTests(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
@@ -108,7 +108,7 @@ func (m *Dagger) RunAllTests(
 // Unless failOnError is disabled, the call itself also returns an error when a
 // test failed — without that, a red suite still exits 0 and the pipeline goes
 // green (see issue #95).
-func (m *Dagger) RunAllTestsWithReport(
+func (m *HomerunLibrary) RunAllTestsWithReport(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
@@ -183,7 +183,7 @@ func randomPassword(length int) (string, error) {
 	return base64.RawURLEncoding.EncodeToString(b), nil
 }
 
-func (m *Dagger) RunTestWithRedis(
+func (m *HomerunLibrary) RunTestWithRedis(
 	ctx context.Context,
 	source *dagger.Directory,
 	// +optional
@@ -196,7 +196,7 @@ func (m *Dagger) RunTestWithRedis(
 
 // runWithRedis executes cmd in a Go container with a redis-stack service bound
 // as "redis". Connection details are exported as REDIS_* environment variables.
-func (m *Dagger) runWithRedis(
+func (m *HomerunLibrary) runWithRedis(
 	ctx context.Context,
 	source *dagger.Directory,
 	goVersion string,

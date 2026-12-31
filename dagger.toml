@@ -1,0 +1,9 @@
+[modules.dagger-go-sdk]
+source = "github.com/dagger/go-sdk"
+
+[sdks.go]
+module = "dagger-go-sdk"
+
+[sdks.go.scopes.".dagger/homerun-library"]
+is-module = true
+clients = ["github.com/stuttgart-things/blueprints/go-microservice@v4.0.0"]
