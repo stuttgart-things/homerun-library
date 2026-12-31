@@ -11,7 +11,7 @@ vars:
     sh: if [ $(git rev-parse --abbrev-ref HEAD) != "main" ]; then echo $(git rev-parse --abbrev-ref HEAD); else echo main ; fi
   ORGA_NAME: stuttgart-things
   MODULE: github.com/{{ .ORGA_NAME }}/{{ .PROJECT_NAME }}
-  CI_MODULE: .dagger
+  CI_MODULE: ./.dagger/homerun-library
   DATE:
     sh: date -Ih
 
@@ -35,8 +35,8 @@ tasks:
       - |
         dagger call -m {{ .CI_MODULE }} {{ .FUNCTION }} \
         --src {{ .SRC }} \
-        --lintCanFail=true \
-        --go-Version=1.26.11 \
+        --lint-can-fail=true \
+        --go-version=1.26.12 \
         --test={{ .TEST }} \
         --progress plain -vv \
         export --path={{ .REPORT_PATH }}
@@ -53,7 +53,7 @@ tasks:
     cmds:
       - |
         dagger call -m {{ .CI_MODULE }} govulncheck \
-        --src . --go-version=1.26.11 \
+        --src . --go-version=1.26.12 \
         export --path={{ .REPORT_PATH }}
         cat {{ .REPORT_PATH }}
     vars:

@@ -24,7 +24,7 @@ import (
 // TestEnqueueMessageInRedisStreamsIntegration talks to a real Redis with the
 // RedisJSON module loaded. It is excluded from `go test ./...` and runs only
 // under `go test -tags=integration ./...`, which the Dagger pipeline invokes
-// with a redis-stack service bound (see .dagger/main.go).
+// with a redis-stack service bound (see .dagger/homerun-library/main.go).
 //
 // Connection details come from the environment so the same test works against
 // the Dagger service binding and against a local `redis-stack` container.

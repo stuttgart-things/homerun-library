@@ -1,0 +1,10 @@
+name = "homerun-library"
+engineVersion = "v1.0.0"
+disableDefaultFunctionCaching = true
+
+[runtime]
+source = "go"
+
+[[dependencies]]
+name = "go-microservice"
+source = "github.com/stuttgart-things/blueprints/go-microservice@v4.0.0"

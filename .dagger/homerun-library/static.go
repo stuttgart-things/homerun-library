@@ -2,17 +2,17 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun-library/internal/dagger"
 )
 
-func (m *Dagger) RunStaticStage(
+func (m *HomerunLibrary) RunStaticStage(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
 	// +default="500s"
 	lintTimeout string,
 	// +optional
-	// +default="1.26.11"
+	// +default="1.26.12"
 	goVersion string,
 	// +optional
 	// +default="linux"

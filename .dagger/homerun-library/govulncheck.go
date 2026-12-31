@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"dagger/dagger/internal/dagger"
+	"dagger/homerun-library/internal/dagger"
 	"fmt"
 )
 
@@ -15,11 +15,11 @@ import (
 // homerun2 services that import it. main is clean as of v3.1.7, so this runs as
 // a hard gate by default (failOnVuln=true) - the point is to keep it clean, not
 // to report on it. Pass --fail-on-vuln=false to get the report without the gate.
-func (m *Dagger) Govulncheck(
+func (m *HomerunLibrary) Govulncheck(
 	ctx context.Context,
 	src *dagger.Directory,
 	// +optional
-	// +default="1.26.11"
+	// +default="1.26.12"
 	goVersion string,
 	// +optional
 	// +default="latest"
